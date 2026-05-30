@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posto de Saúde - Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container-app">
+        <!-- Navegação Lateral -->
+        <aside class="menu-lateral">
+            <div class="cabecalho-menu">
+                <i class="ph-fill ph-heartbeat"></i>
+                <h2>Saúde+ Admin</h2>
+            </div>
+            <nav class="navegacao-menu">
+                <button class="btn-navegacao ativo" data-alvo="tela-pacientes">
+                    <i class="ph ph-users"></i>
+                    Pacientes
+                </button>
+                <button class="btn-navegacao" data-alvo="tela-consultas">
+                    <i class="ph ph-calendar-plus"></i>
+                    Consultas
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Área de Conteúdo Principal -->
+        <main class="conteudo-principal">
+            <header class="barra-superior">
+                <div class="perfil-usuario">
+                    <div class="avatar">A</div>
+                    <span>Administrador</span>
+                </div>
+            </header>
+
+            <div class="area-conteudo">
+                <!-- TELA: Lista de Pacientes -->
+                <section id="tela-pacientes" class="tela ativo">
+                    <div class="cabecalho-tela">
+                        <div>
+                            <h1>Pacientes</h1>
+                            <p>Gerencie o cadastro de pacientes da unidade.</p>
+                        </div>
+                        <button class="btn btn-primario" onclick="aplicacao.navegarPara('tela-form-paciente')">
+                            <i class="ph ph-plus"></i> Novo Paciente
+                        </button>
+                    </div>
+                    <div class="cartao">
+                        <table class="tabela-dados">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>CPF</th>
+                                    <th>Cartão SUS</th>
+                                    <th>Telefone</th>
+                                </tr>
+                            </thead>
+                            <tbody id="corpo-tabela-pacientes"></tbody>
+                        </table>
+                        <div class="estado-vazio" id="estado-vazio-pacientes">
+                            <i class="ph ph-users-three"></i>
+                            <p>Nenhum paciente cadastrado.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TELA: Formulário de Cadastro de Paciente -->
+                <section id="tela-form-paciente" class="tela">
+                    <div class="cabecalho-tela">
+                        <div>
+                            <button class="btn-voltar" onclick="aplicacao.navegarPara('tela-pacientes')">
+                                <i class="ph ph-arrow-left"></i> Voltar
+                            </button>
+                            <h1>Novo Paciente</h1>
+                            <p>Preencha os dados do paciente abaixo.</p>
+                        </div>
+                    </div>
+                    <div class="cartao">
+                        <form id="form-paciente">
+                            <div class="grade-form">
+                                <div class="grupo-form ocupar-2">
+                                    <label for="paciente-nome">Nome Completo</label>
+                                    <input type="text" id="paciente-nome" required placeholder="Ex: Maria da Silva">
+                                </div>
+                                <div class="grupo-form">
+                                    <label for="paciente-cpf">CPF</label>
+                                    <input type="text" id="paciente-cpf" required placeholder="000.000.000-00">
+                                </div>
+                                <div class="grupo-form">
+                                    <label for="paciente-nascimento">Data de Nascimento</label>
+                                    <input type="date" id="paciente-nascimento" required>
+                                </div>
+                                <div class="grupo-form ocupar-2">
+                                    <label for="paciente-endereco">Endereço</label>
+                                    <input type="text" id="paciente-endereco" required placeholder="Rua, Número, Bairro">
+                                </div>
+                                <div class="grupo-form">
+                                    <label for="paciente-telefone">Telefone</label>
+                                    <input type="tel" id="paciente-telefone" required placeholder="(00) 00000-0000">
+                                </div>
+                                <div class="grupo-form">
+                                    <label for="paciente-sus">Cartão SUS</label>
+                                    <input type="text" id="paciente-sus" required placeholder="000 0000 0000 0000">
+                                </div>
+                            </div>
+                            <div class="acoes-form">
+                                <button type="button" class="btn btn-contorno" onclick="aplicacao.navegarPara('tela-pacientes')">Cancelar</button>
+                                <button type="submit" class="btn btn-primario">Salvar Paciente</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- TELA: Lista de Consultas -->
+                <section id="tela-consultas" class="tela">
+                    <div class="cabecalho-tela">
+                        <div>
+                            <h1>Consultas</h1>
+                            <p>Acompanhe os agendamentos realizados.</p>
+                        </div>
+                        <button class="btn btn-primario" onclick="aplicacao.prepararFormConsulta()">
+                            <i class="ph ph-plus"></i> Nova Consulta
+                        </button>
+                    </div>
+                    <div class="cartao">
+                        <table class="tabela-dados">
+                            <thead>
+                                <tr>
+                                    <th>Paciente</th>
+                                    <th>Médico</th>
+                                    <th>Data</th>
+                                    <th>Hora</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="corpo-tabela-consultas"></tbody>
+                        </table>
+                        <div class="estado-vazio" id="estado-vazio-consultas">
+                            <i class="ph ph-calendar-blank"></i>
+                            <p>Nenhuma consulta agendada.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TELA: Formulário de Cadastro de Consulta -->
+                <section id="tela-form-consulta" class="tela">
+                    <div class="cabecalho-tela">
+                        <div>
+                            <button class="btn-voltar" onclick="aplicacao.navegarPara('tela-consultas')">
+                                <i class="ph ph-arrow-left"></i> Voltar
+                            </button>
+                            <h1>Nova Consulta</h1>
+                            <p>Vincule um paciente a um médico disponível.</p>
+                        </div>
+                    </div>
+                    <div class="cartao">
+                        <form id="form-consulta">
+                            <div class="grade-form">
+                                <div class="grupo-form ocupar-2">
+                                    <label for="consulta-paciente">Paciente</label>
+                                    <select id="consulta-paciente" required>
+                                        <option value="">Selecione um paciente...</option>
+                                    </select>
+                                </div>
+                                <div class="grupo-form ocupar-2">
+                                    <label for="consulta-medico">Médico</label>
+                                    <select id="consulta-medico" required>
+                                        <option value="">Selecione um médico...</option>
+                                        <option value="Dr. Carlos (Clínico Geral)">Dr. Carlos (Clínico Geral)</option>
+                                        <option value="Dra. Ana (Pediatra)">Dra. Ana (Pediatra)</option>
+                                        <option value="Dr. Roberto (Ortopedista)">Dr. Roberto (Ortopedista)</option>
+                                        <option value="Dra. Juliana (Ginecologista)">Dra. Juliana (Ginecologista)</option>
+                                    </select>
+                                </div>
+                                <div class="grupo-form">
+                                    <label for="consulta-data">Data da Consulta</label>
+                                    <input type="date" id="consulta-data" required>
+                                </div>
+                                <div class="grupo-form">
+                                    <label for="consulta-hora">Hora</label>
+                                    <input type="time" id="consulta-hora" required>
+                                </div>
+                                <div class="grupo-form ocupar-2">
+                                    <label for="consulta-observacao">Observação</label>
+                                    <textarea id="consulta-observacao" rows="3" placeholder="Informações adicionais..."></textarea>
+                                </div>
+                            </div>
+                            <div class="acoes-form">
+                                <button type="button" class="btn btn-contorno" onclick="aplicacao.navegarPara('tela-consultas')">Cancelar</button>
+                                <button type="submit" class="btn btn-primario">Agendar Consulta</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
